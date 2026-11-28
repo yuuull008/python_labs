@@ -201,9 +201,11 @@ if __name__ == "__main__":
 
 ![Корректные записи туда-обратно (вывод в консоль)](../../images/lab08/img01.PNG)
 
+До преобразования (data/lab08/students_input.json)
 
 ![До преобразования (data/lab08/students_input.json)](../../images/lab08/img02.PNG)
 
+После преобразования (data/lab08/students_output.json)
 
 ![После преобразования (data/lab08/students_output.json)](../../images/lab08/img03.PNG)
 
