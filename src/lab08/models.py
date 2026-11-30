@@ -4,7 +4,6 @@ STUDENT_FIELDS = ("fio", "birthdate", "group", "gpa")
 
 
 def _check_keys(rec):
-    """Ключи записи: ровно STUDENT_FIELDS."""
     missing = [k for k in STUDENT_FIELDS if k not in rec]
     extra = [k for k in rec if k not in STUDENT_FIELDS]
     if missing or extra:
@@ -12,7 +11,6 @@ def _check_keys(rec):
 
 
 def _check_text(name, value):
-    """Строка, которая не пуста после strip()."""
     if not isinstance(value, str) or value.strip() == "":
         raise ValueError(f"{name}: ожидалась непустая строка, получено {value!r}")
 
@@ -30,7 +28,6 @@ def _check_birthdate(value):
 
 
 def _check_gpa(value):
-    """Число 0..5. bool не подходит, хотя он подкласс int."""
     if type(value) not in (int, float):
         raise ValueError(f"gpa: ожидалось число, получено {value!r}")
     if not (0 <= value <= 5):
@@ -83,7 +80,6 @@ def _years_word(n):
 
 
 def format_student(rec):
-    """Иванов И.И. (БИВТ-26-6-1), 19 лет, GPA 4.30"""
     words = rec["fio"].split()
     initials = "".join(w[0].upper() + "." for w in words[1:])
     age = student_age(rec)
