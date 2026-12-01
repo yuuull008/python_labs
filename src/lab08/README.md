@@ -8,21 +8,19 @@ from datetime import date
 STUDENT_FIELDS = ("fio", "birthdate", "group", "gpa")
 
 
-def _check_keys(rec):
-    """Ключи записи: ровно STUDENT_FIELDS."""
+def check_keys(rec):
     missing = [k for k in STUDENT_FIELDS if k not in rec]
     extra = [k for k in rec if k not in STUDENT_FIELDS]
     if missing or extra:
         raise ValueError(f"набор ключей: нет {missing}, лишние {extra}")
 
 
-def _check_text(name, value):
-    """Строка, которая не пуста после strip()."""
+def check_text(name, value):
     if not isinstance(value, str) or value.strip() == "":
         raise ValueError(f"{name}: ожидалась непустая строка, получено {value!r}")
 
 
-def _check_birthdate(value):
+def check_birthdate(value):
     """Строка ГГГГ-ММ-ДД, такая дата есть в календаре, и она не в будущем."""
     if not isinstance(value, str) or len(value) != 10 or value[4] != "-" or value[7] != "-":
         raise ValueError(f"birthdate: ожидался формат ГГГГ-ММ-ДД, получено {value!r}")
@@ -34,8 +32,7 @@ def _check_birthdate(value):
         raise ValueError(f"birthdate: дата в будущем: {value!r}")
 
 
-def _check_gpa(value):
-    """Число 0..5. bool не подходит, хотя он подкласс int."""
+def check_gpa(value):
     if type(value) not in (int, float):
         raise ValueError(f"gpa: ожидалось число, получено {value!r}")
     if not (0 <= value <= 5):
@@ -46,11 +43,11 @@ def validate_student(rec):
     """Проверяет готовую запись. Ничего не меняет, при ошибке ValueError."""
     if not isinstance(rec, dict):
         raise ValueError(f"запись должна быть словарём, получено {rec!r}")
-    _check_keys(rec)
-    _check_text("fio", rec["fio"])
-    _check_birthdate(rec["birthdate"])
-    _check_text("group", rec["group"])
-    _check_gpa(rec["gpa"])
+    check_keys(rec)
+    check_text("fio", rec["fio"])
+    check_birthdate(rec["birthdate"])
+    check_text("group", rec["group"])
+    check_gpa(rec["gpa"])
 
 
 def make_student(fio, birthdate, group, gpa):
@@ -72,11 +69,11 @@ def student_age(rec, today=None):
     born = date.fromisoformat(rec["birthdate"])
     years = today.year - born.year
     if (today.month, today.day) < (born.month, born.day):
-        years -= 1  # день рождения в этом году ещё не был
+        years -= 1  
     return years
 
 
-def _years_word(n):
+def years_word(n):
     """год / года / лет."""
     if n % 100 in (11, 12, 13, 14):
         return "лет"
@@ -88,12 +85,10 @@ def _years_word(n):
 
 
 def format_student(rec):
-    """Иванов И.И. (БИВТ-26-6-1), 19 лет, GPA 4.30"""
     words = rec["fio"].split()
     initials = "".join(w[0].upper() + "." for w in words[1:])
     age = student_age(rec)
-    return (f"{words[0]} {initials}".strip()
-            + f" ({rec['group']}), {age} {_years_word(age)}, GPA {rec['gpa']:.2f}")
+    return (f"{words[0]} {initials}".strip() + f" ({rec['group']}), {age} {years_word(age)}, GPA {rec['gpa']:.2f}")
 
 
 def student_to_dict(rec):
@@ -111,7 +106,7 @@ def student_from_dict(d):
     """Запись из словаря: проверка ключей, gpa -> float, валидация."""
     if not isinstance(d, dict):
         raise ValueError(f"запись должна быть словарём, получено {d!r}")
-    _check_keys(d)
+    check_keys(d)
     return make_student(d["fio"], d["birthdate"], d["group"], d["gpa"])
 ```
 
