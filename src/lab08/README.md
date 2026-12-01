@@ -66,6 +66,8 @@ def student_age(rec, today=None):
     """Полных лет на дату today (по умолчанию сегодня)."""
     if today is None:
         today = date.today()
+    elif not isinstance(today, date):
+        raise ValueError(f"today: ожидалась дата (date), получено {today!r}")
     born = date.fromisoformat(rec["birthdate"])
     years = today.year - born.year
     if (today.month, today.day) < (born.month, born.day):
