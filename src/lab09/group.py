@@ -88,8 +88,8 @@ def list_students(path, sort_by=None):
 
 def find_students(path, substr):
     """Студенты, у которых substr входит в ФИО (регистр не важен)."""
-    needle = substr.casefold()
-    return [s for s in load_students(path) if needle in s["fio"].casefold()]
+    n = substr.casefold()
+    return [s for s in load_students(path) if n in s["fio"].casefold()]
 
 
 def remove_student(path, fio):
