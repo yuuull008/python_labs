@@ -7,14 +7,6 @@ fio,birthdate,group,gpa
 Иванов Иван,2007-10-10,БИВТ-26-6-1,4.3
 ```
 
-## CRUD
-
-| Операция | Назначение | Функция |
-|---|---|---|
-| Create | добавление записи | `add_student` |
-| Read | чтение и поиск | `list_students`, `find_students` |
-| Update | изменение записи | `update_student` |
-| Delete | удаление записи | `remove_student` |
 
 
 ## Задание A. Хранилище и CRUD (group.py)
