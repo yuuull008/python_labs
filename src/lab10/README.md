@@ -134,7 +134,7 @@ if __name__ == '__main__':
 
 Запуск: `python -m src.lab10.structures`
 
-![Скрин 1](../../images/lab10/01.PNG)
+![Скрин 1](../../images/lab10/img01.PNG)
 
 
 ## Задание В
@@ -292,7 +292,7 @@ if __name__ == '__main__':
 
 Запуск: `python -m src.lab10.linked_list`
 
-![Скрин 2](../../images/lab10/02.PNG)
+![Скрин 2](../../images/lab10/img02.PNG)
 
 
 ## Задание С
@@ -363,7 +363,7 @@ if __name__ == '__main__':
 
 ### Результат:
 
-![Скрин 3](../../images/lab10/03.PNG)
+![Скрин 3](../../images/lab10/img03.PNG)
 
 
 ## Выводы по бенчмаркам
