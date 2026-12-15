@@ -209,7 +209,7 @@ def ll_remove(head, value):
     current = head
     while current.next is not None:
         if current.next.value == value:
-            current.next = current.next.next  # перешагнуть через удаляемый узел
+            current.next = current.next.next  
             return head
         current = current.next
     raise ValueError(f'Значение {value} не найдено')
